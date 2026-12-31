@@ -1,0 +1,46 @@
+{
+  "_说明": [
+    "密钥只在这个文件里，网页拿不到。",
+    "",
+    "board_size：棋盘边长。默认 9。",
+    "  9   —— 一局几十手就结束，能看出它在想什么",
+    "  100 —— 你想要的，改这个数字就行。文字记录是线性增长，成本没问题",
+    "",
+    "capture_target：吃掉对方多少子算赢。",
+    "",
+    "ai_sees_board：false = 只把双方的落子记录用文字给它（你要的玩法）。",
+    "  true = 额外附一张局部棋盘图。会让它下得聪明一点，但贵，默认关掉。",
+    "",
+    "ai_hints：要不要额外告诉它「对方哪几块只剩一口气」。",
+    "  true = 它会真的去围杀，棋看起来像棋；false = 只给记录，它基本是凭感觉下。",
+    "  默认 false，跟你要的玩法一致。",
+    "",
+    "commentator：解说员的选手位下标，填 null 就没有解说。加一个会好看很多。",
+    "max_moves：最多走多少手，防止一直 pass 停不下来。"
+  ],
+
+  "api_base": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "thinking_off": true,
+  "proxy": "",
+
+  "board_size": 9,
+  "capture_target": 10,
+  "max_moves": 400,
+  "ai_sees_board": false,
+  "ai_hints": false,
+
+  "temperature": 1.0,
+  "max_tokens": 160,
+
+  "players": [
+    { "name": "选手一", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手二", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手三", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手四", "key": "sk-00000000000000000000000000000000" }
+  ],
+
+  "black": { "name": "黑棋", "player": 0 },
+  "white": { "name": "白棋", "player": 1 },
+  "commentator": { "name": "解说", "player": 2 }
+}

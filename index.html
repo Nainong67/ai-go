@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e13">
+<title>围棋对战</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">⚫ 围棋对战</div>
+  <span class="pill" id="pInfo">-</span>
+  <span class="grow"></span>
+  <span class="pill" id="pModel">-</span>
+  <span class="pill" id="pTokens">0 tokens</span>
+</header>
+
+<main>
+  <!-- 左：棋盘 -->
+  <section class="boardwrap">
+    <div class="turn" id="turnBar">点「新开一局」开始</div>
+    <div class="canvasbox">
+      <canvas id="board"></canvas>
+    </div>
+    <div class="boardbtns">
+      <label class="chk"><input type="checkbox" id="fit" checked> 自动缩放到有棋子的地方</label>
+    </div>
+    <div class="score">
+      <div class="sc b"><span class="dot b"></span><span id="bName">黑棋</span>
+        <b id="bCaps">0</b><span class="lbl">吃子</span></div>
+      <div class="sc w"><span class="dot w"></span><span id="wName">白棋</span>
+        <b id="wCaps">0</b><span class="lbl">吃子</span></div>
+      <div class="sc t"><span id="tgt">目标 10</span><span class="lbl">手数</span>
+        <b id="moveNo">0</b></div>
+    </div>
+  </section>
+
+  <!-- 右：控制 + 记录 -->
+  <section class="side">
+    <div class="card">
+      <div class="ct">控制</div>
+      <div class="ctrl">
+        <label class="pick">棋盘
+          <select id="selN">
+            <option value="9" selected>9 × 9（推荐）</option>
+            <option value="13">13 × 13</option>
+            <option value="19">19 × 19</option>
+            <option value="50">50 × 50</option>
+            <option value="100">100 × 100</option>
+          </select>
+        </label>
+        <label class="pick">吃子获胜
+          <input type="number" id="selTarget" value="10" min="1" max="2000">
+        </label>
+      </div>
+      <div class="ctrl">
+        <button class="btn primary" id="btnNew">新开一局</button>
+        <button class="btn" id="btnStep">走一手</button>
+        <button class="btn" id="btnAuto">自动对局</button>
+        <button class="btn danger" id="btnStop" style="display:none">停</button>
+      </div>
+      <div class="ctrl">
+        <label class="chk"><input type="checkbox" id="useComment" checked> 要解说</label>
+        <label class="chk"><input type="checkbox" id="showText" checked> 显示模型原话</label>
+      </div>
+      <div class="note">模型看不到棋盘，只拿到一份文字落子记录。棋盘是给你看的。</div>
+    </div>
+
+    <div class="card" id="thinkCard">
+      <div class="ct">这一手它在说什么<span class="sub" id="thinkWho"></span></div>
+      <div class="think" id="think">（还没开始）</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">解说</div>
+      <div class="comments" id="comments">
+        <div class="empty">开局后解说会在这里点评每一手</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct">落子记录<span class="sub" id="recCount"></span></div>
+      <div class="recs" id="recs">
+        <div class="empty">还没有落子</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toastBox"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
